@@ -677,7 +677,7 @@ void ReloadOverrideFiles()
 	auto* player = PlayerCharacter::GetSingleton();
 	for (auto* animData : { player->firstPersonAnimData, player->baseProcess ? player->baseProcess->GetAnimData() : nullptr })
 	{
-		if (const auto* state = animData ? ActorOverrides::Peek(animData) : nullptr)
+		if (const auto state = animData ? ActorOverrides::Peek(animData) : ActorOverrides::Locked())
 		{
 			refresh |= std::ranges::any_of(state->loaded, [](const ActorOverrides::Loaded& entry)
 			{
@@ -1816,7 +1816,7 @@ void CreateCommands(NVSECommandBuilder& builder)
 				return false;
 			auto* animData = GetAnimData(actor, firstPerson);
 			auto* anim = animData ? FindOrLoadAnim(animData, sAnimPath.c_str()) : nullptr;
-			auto* state = anim && anim->animGroup ? ActorOverrides::Get(animData) : nullptr;
+			const auto state = anim && anim->animGroup ? ActorOverrides::Get(animData) : ActorOverrides::Locked();
 			if (!state)
 				return false;
 			state->queued.push_back({ anim->animGroup->groupID, anim });
@@ -1848,7 +1848,7 @@ void CreateCommands(NVSECommandBuilder& builder)
 				return true;
 			animData = player->firstPersonAnimData;
 		}
-		if (const auto* state = ActorOverrides::Peek(animData))
+		if (const auto state = ActorOverrides::Peek(animData))
 			*result = ra::find(state->queued, anim, [](const ActorOverrides::Queued& queued) { return queued.sequence.data; }) != state->queued.end();
 		return true;
 	});

@@ -1,2 +1,2 @@
-#define VERSION_MAJOR 44
-#define VERSION_MAJOR_STR "44"
+#define VERSION_MAJOR 47
+#define VERSION_MAJOR_STR "47"
